@@ -1294,11 +1294,21 @@ function boot() {
   const prog = v => { pct.textContent = `Weaving context ${Math.round(v * 100)}%`; paths.forEach((p, i) => { p.style.strokeDashoffset = p.dataset.L * (1 - Math.min(1, v * (1.4 - i * .15))); }); };
   setTimeout(() => { const lp = $('#loaderPyxi'); if (lp && lp.src && pyxiOk) lp.classList.add('on'); }, 500);
   const needLoom = currentRoute() === 'home';
-  const ready = needLoom ? preloadLoom(v => prog(Math.min(1, v * 5.5))) : (preloadLoom(), Promise.resolve());
-  const minT = new Promise(r => setTimeout(r, needLoom ? 1400 : 600));
+  /* the intro always plays in full: the shown value follows the slower of the real loading and a 2.4 s weave */
+  const T0 = performance.now(), INTRO = REDUCE ? 600 : 2400;
+  let real = needLoom ? 0 : 1, shown = 0, finished = false;
+  const ready = needLoom ? preloadLoom(v => { real = Math.min(1, v * 5.5); }) : (preloadLoom(), Promise.resolve());
+  ready.then(() => { real = 1; });
+  (function tick() {
+    if (finished) return;
+    const t = Math.min(1, (performance.now() - T0) / INTRO), ease = 1 - Math.pow(1 - t, 2.2);
+    shown = Math.max(shown, Math.min(real, ease)); prog(shown);
+    requestAnimationFrame(tick);
+  })();
+  const minT = new Promise(r => setTimeout(r, INTRO + 120));
   Promise.all([ready, minT, document.fonts ? document.fonts.ready : 0]).then(() => {
-    prog(1); go(currentRoute());
-    setTimeout(() => $('#loader').classList.add('done'), 250);
+    finished = true; prog(1); go(currentRoute());
+    setTimeout(() => $('#loader').classList.add('done'), 350);
     setTimeout(() => $('#loader').remove(), 1500);
   });
 }
