@@ -57,7 +57,7 @@ window.PYX = {
 
   /* News: events attended and company news, newest first. cat: Events, Company, Research and Labs */
   news: [
-    { date: 'November 2026', cat: 'Company', title: 'Meet PYXI, the falcon behind PYXON-Eye.', text: 'PYXON introduces PYXI, a small falcon who brings PYXON-Eye to life. His first story is a short video about a late night, a pile of reports and an answer that arrives with the sunrise. Watch until the end: he has something to say.', img: 'assets/pyxi/pyxi-fly.webp', video: 'pyxi-launch', needsPyxi: 1 },
+    { date: 'November 2026', cat: 'Company', title: 'Meet PYXI, the falcon behind PYXON-Eye.', text: 'PYXON introduces PYXI, a small falcon who brings PYXON-Eye to life. His first story is a short video about a late night, a pile of reports and an answer that arrives with the sunrise. Watch until the end: he has something to say.', img: 'assets/video/pyxi-launch.webp', video: 'pyxi-launch', needsPyxi: 1 },
     { date: 'November 2026', cat: 'Company', title: 'Gov-Insight and Edu-Bridge are live on Microsoft Marketplace.', text: 'Two PYXON solutions are now published on Microsoft Marketplace, discoverable by Microsoft customers worldwide, with procurement through the Marketplace.', img: 'assets/img/icon-govinsight.png', contain: 1, link: 'mpGov', linkText: 'View on Microsoft Marketplace' },
     { date: '6 to 7 October 2026', cat: 'Events', place: 'ADNEC, Abu Dhabi', title: 'PYXON at AI Everything, Abu Dhabi.', text: 'The PYXON team presented PYXON-Eye at AI Everything in Abu Dhabi, where The Loom, the PYXON-Eye brand video, made its debut.', img: 'assets/video/loom.webp', video: 'loom', yt: '_7J3R_PWp84' },
     { date: 'September 2026', cat: 'Research and Labs', title: 'A 1.5B Arabic model that leads the small models on Balsam.', text: "PYXON entered the Balsam Benchmark of the King Salman Global Academy for Arabic Language. Its 1.5B-parameter model scored ahead of much larger models in RAG tasks, leading the benchmark's small Arabic models.", img: 'assets/img/balsam-sphere.webp', link: 'balsam', linkText: 'See the Balsam leaderboard' },
@@ -101,12 +101,12 @@ window.PYX = {
   ],
 
   gap: [
-    { title: 'Fragmented data landscape', text: 'Your information lives across silos, formats and source systems, with no single source of truth for AI to learn from.', img: 'assets/img/cubes-shelf.webp', alt: 'Two separate cubes on an oak shelf, unconnected' },
-    { title: 'Integration and cleansing debt', text: 'Every new data source demands custom connectors, reconciliation and cleansing before a model can even begin to reason on it.', img: 'assets/img/loom-room.webp', alt: 'Raw thread spools waiting beside a loom' },
-    { title: 'Purpose-built models, every time', text: 'Each business objective requires its own data model, designed, trained and validated from scratch.', img: 'assets/img/chess.webp', alt: 'A single chess move, planned from scratch' },
-    { title: 'Language and cultural misalignment', text: 'Global AI is trained for other markets. It does not speak your language, understand your context, or reason inside your regulatory environment.', img: 'assets/img/gen-global.webp', alt: 'A porcelain globe wrapped in a blue ribbon' },
-    { title: 'Talent, time and cost', text: 'Specialized AI engineers are scarce. Deployment cycles stretch into quarters. Budgets escalate long before value arrives.', img: 'assets/img/labs-flask.webp', alt: 'A glass flask in a quiet lab' },
-    { title: 'Hardware and consumption cost', text: 'AI workloads demand powerful hardware and energy, so infrastructure and running costs climb before value arrives.', img: 'assets/img/balsam-sphere.webp', alt: 'Heavy stone spheres on a plinth' }
+    { title: 'Fragmented data landscape', text: 'Your information lives across silos, formats and source systems, with no single source of truth for AI to learn from.', img: 'assets/img/gap-01.webp', alt: 'Six sealed glass cases on one table, each holding a different kind of record, with nothing linking them' },
+    { title: 'Integration and cleansing debt', text: 'Every new data source demands custom connectors, reconciliation and cleansing before a model can even begin to reason on it.', img: 'assets/img/gap-02.webp', alt: 'A tangle of threads knotted around mismatched brass connectors, with a few clean blue threads combed out by hand' },
+    { title: 'Purpose-built models, every time', text: 'Each business objective requires its own data model, designed, trained and validated from scratch.', img: 'assets/img/gap-03.webp', alt: 'Three looms each weaving its own small pattern from scratch, and a new set of spools waiting for the next' },
+    { title: 'Language and cultural misalignment', text: 'Global AI is trained for other markets. It does not speak your language, understand your context, or reason inside your regulatory environment.', img: 'assets/img/gap-04.webp', alt: 'A porcelain globe stitched in blue thread everywhere except the Arab world, left bare' },
+    { title: 'Talent, time and cost', text: 'Specialized AI engineers are scarce. Deployment cycles stretch into quarters. Budgets escalate long before value arrives.', img: 'assets/img/gap-05.webp', alt: 'An unfinished blue weave on an empty loom, beside an hourglass of blue fibre running out' },
+    { title: 'Hardware and consumption cost', text: 'AI workloads demand powerful hardware and energy, so infrastructure and running costs climb before value arrives.', img: 'assets/img/gap-06.webp', alt: 'Server cabinets glowing with heat, cables running to a power meter near its limit' }
   ],
 
   layers: [
@@ -173,7 +173,7 @@ window.PYX = {
 
   /* Videos. group decides the section on the Videos page; sol links a video to a solution page; needsPyxi waits for the PYXI file. */
   films: [
-    { id: 'pyxi', group: 'PYXON and PYXON-Eye', title: 'Meet PYXI: Small wings. Big possibilities.', text: 'The first story of PYXI, the falcon behind PYXON-Eye.', poster: 'assets/pyxi/pyxi-fly.webp', loop: '', film: 'pyxi-launch', needsPyxi: 1 },
+    { id: 'pyxi', group: 'PYXON and PYXON-Eye', title: 'Meet PYXI: Small wings. Big possibilities.', text: 'A late night, a pile of reports and an answer that arrives with the sunrise. The launch film of PYXI, the falcon inside PYXON-Eye.', poster: 'assets/video/pyxi-launch.webp', loop: 'pyxi-launch', film: 'pyxi-launch', needsPyxi: 1 },
     { id: 'brand', group: 'PYXON and PYXON-Eye', title: 'The Loom: Intelligence Built for Reality', text: 'The PYXON brand video: contextual intelligence for the real world.', yt: '_7J3R_PWp84', poster: 'assets/video/loom.webp', loop: 'loom', film: 'loom' },
     { id: 'eye', group: 'PYXON and PYXON-Eye', title: 'PYXON-Eye: See Everything, Decide with Confidence', text: 'The PYXON-Eye platform, from data collection to agentic action.', yt: '0OAWAEbgK-o', poster: 'assets/video/eye.webp', loop: 'eye', film: 'eye' },
     { id: 'eye-ar', group: 'PYXON and PYXON-Eye', lang: 'AR', title: 'PYXON-Eye: Introduction, in Arabic', text: 'The PYXON-Eye introduction, narrated in Arabic.', poster: 'assets/video/eye-ar.webp', film: 'eye-ar' },
@@ -327,7 +327,7 @@ window.PYX = {
     }
   ],
 
-  pyxiLaunch: false,
+  pyxiLaunch: true,
 
   docTitles: {
     'gov-insight-brief-2026-en': ['Gov-Insight Solution Brief', 'EN'], 'gov-insight-brief-2026-ar': ['Gov-Insight Solution Brief', 'AR'],

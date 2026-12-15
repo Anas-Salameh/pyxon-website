@@ -102,22 +102,30 @@ function pageHome() {
     <div class="veil"></div>
     <div class="meta"><span class="chip live">Deployable in any country, on any cloud</span></div>
     <div class="copy">
-      <div class="chap" data-from="0" data-to=".12">
+      <div class="chap" data-from="0" data-to=".15">
         ${label('PYXON-Eye, the contextual intelligence platform')}
         <h1 class="h-mega">${words('Intelligence Built for Reality.')}</h1>
         <p class="lead">The contextual intelligence platform for governments and enterprises. Scroll to see how PYXON weaves your data into one.</p>
         <div class="cta hero-in"><a class="btn" href="#platform" data-magnet>Explore PYXON-Eye ${arrow}</a><a class="btn ghost" href="#contact" data-magnet>Book a walkthrough</a></div>
       </div>
-      <div class="chap" data-from=".14" data-to=".32"><h2 class="h1">${words('Every organisation holds its data in separate threads.')}</h2></div>
-      <div class="chap" data-from=".34" data-to=".52"><h2 class="h1">${words('PYXON-Eye reads them as they are, and weaves them into context.')}</h2></div>
-      <div class="chap" data-from=".54" data-to=".7"><h2 class="h1">${words('Less data preparation. Less infrastructure.')}</h2></div>
-      <div class="chap" data-from=".72" data-to=".86"><h2 class="h1">${words('More usable intelligence. Sovereign and secure.')}</h2></div>
-      <div class="chap" data-from=".88" data-to="1.01">
+      <div class="chap" data-from=".15" data-to=".33"><h2 class="h1">${words('Every organisation holds its data in separate threads.')}</h2></div>
+      <div class="chap" data-from=".33" data-to=".51"><h2 class="h1">${words('PYXON-Eye reads them as they are, and weaves them into context.')}</h2></div>
+      <div class="chap" data-from=".51" data-to=".69"><h2 class="h1">${words('Less data preparation. Less infrastructure.')}</h2></div>
+      <div class="chap" data-from=".69" data-to=".86"><h2 class="h1">${words('More usable intelligence. Sovereign and secure.')}</h2></div>
+      <div class="chap" data-from=".86" data-to="1.01">
         <h2 class="h1" style="max-width:14ch">${words('One platform. Every domain. Any model.')}</h2>
         <p class="lead">PYXON-Eye builds a governed context layer above the systems you already run, so any AI model reasons on your reality, inside your environment.</p>
         <div class="cta"><a class="btn" href="#platform" data-magnet>Explore PYXON-Eye ${arrow}</a><a class="btn ghost" href="#contact" data-magnet>Book a walkthrough</a></div>
       </div>
     </div>
+    <ol class="hero-steps" id="heroSteps" aria-label="The story">
+      <li data-go="0"><i></i><span>Intelligence Built for Reality</span></li>
+      <li data-go=".16"><i></i><span>Separate threads</span></li>
+      <li data-go=".34"><i></i><span>Read in place</span></li>
+      <li data-go=".52"><i></i><span>Less preparation</span></li>
+      <li data-go=".7"><i></i><span>More intelligence</span></li>
+      <li data-go=".88"><i></i><span>One platform</span></li>
+    </ol>
     <div class="scrollcue" id="cue"><span>Scroll to weave</span><i></i></div>
     <div class="progress"><i id="heroBar"></i></div>
   </div>
@@ -150,15 +158,17 @@ ${interlude('Data never moves. Context does.', 'PYXON-Eye reads your systems in 
 <section class="gap" id="gapSec">
   <div class="stage">
     <div class="pic">
-      <canvas id="gapCv" role="img" aria-label="Animated drawing of each deployment problem: closed doors, separate data silos, tangled connectors, models rebuilt from scratch, a globe trained for other markets, stretching timelines and rising costs, then every thread woven into PYXON-Eye"></canvas>
-      <div class="pcap"><b id="gapNum">01</b><span>/ 0${D.gap.length}</span></div>
+      <div class="layer intro"><img src="assets/img/key-hall.webp" alt="A hand holds a glowing blue key in a long corridor of closed doors"></div>
+      ${D.gap.map((g, i) => `<div class="layer" data-i="${i}"><img src="${g.img}" alt="${esc(g.alt)}" loading="lazy"></div>`).join('')}
+      <div class="layer fin"><img src="assets/img/key-hall.webp" alt=""><div class="glow"></div></div>
+      <div class="pcap" dir="ltr"><b id="gapNum">01</b><span>/ 0${D.gap.length}</span></div>
     </div>
     <div class="txt">
       ${label('The deployment gap')}
       <h2 class="h2" style="max-width:16ch">Many systems. Many doors. One AI initiative trying to open them all.</h2>
       <div class="list">
-        ${D.gap.map((g, i) => `<div class="item"><canvas class="mscene" data-scene="${i + 1}" aria-hidden="true"></canvas><div class="n">0${i + 1}</div><h3 class="h3">${g.title}</h3><p>${g.text}</p></div>`).join('')}
-        <div class="final"><canvas class="mscene" data-scene="7" aria-hidden="true"></canvas><div class="h3" style="max-width:20ch">Six hidden realities, one platform built to resolve them.</div><p class="lead" style="margin-top:16px">PYXON-Eye.</p><a class="btn" style="margin-top:24px" href="#platform">See how it closes the gap ${arrow}</a></div>
+        ${D.gap.map((g, i) => `<div class="item"><img class="mimg" src="${g.img}" alt="" loading="lazy"><div class="n">0${i + 1}</div><h3 class="h3">${g.title}</h3><p>${g.text}</p></div>`).join('')}
+        <div class="final"><div class="h3" style="max-width:20ch">Six hidden realities, one platform built to resolve them.</div><p class="lead" style="margin-top:16px">PYXON-Eye.</p><a class="btn" style="margin-top:24px" href="#platform">See how it closes the gap ${arrow}</a></div>
       </div>
       <div class="dots">${D.gap.map(() => '<i><b></b></i>').join('')}</div>
     </div>
@@ -179,7 +189,7 @@ ${interlude('Data never moves. Context does.', 'PYXON-Eye reads your systems in 
       <div class="rig" id="rig">
         ${D.layers.slice().reverse().map((l, i) => `<div class="slab ${l.n === 'L2' ? 'core' : ''}" data-i="${i}"><span class="tag">${l.n}</span><span class="nm">${l.n === 'L2' ? 'PYXON-CORE' : l.name}</span></div>`).join('')}
       </div>
-      <div class="llm-rail"><span>Any LLM, local or cloud</span></div>
+      <div class="llm-rail"><span>Any AI model, local or cloud</span></div>
     </div>
   </div>
 </section>
@@ -194,11 +204,11 @@ ${interlude('Data never moves. Context does.', 'PYXON-Eye reads your systems in 
       <canvas></canvas>
       <div class="lbl l1"><b>Your systems</b>ERP, CRM, documents, sensors, APIs, public signals</div>
       <div class="lbl l2"><b>PYXON-CORE</b>Context built in place</div>
-      <div class="lbl l3"><b>Any LLM</b>Receives only the relevant slice</div>
+      <div class="lbl l3"><b>Any AI</b>Receives only the relevant slice</div>
       <div class="meter"><div><strong>0</strong><span class="small">data copied</span></div><div><strong>0</strong><span class="small">data retained</span></div></div>
     </div>
     <div class="compare" style="margin-top:60px">
-      ${D.core.map(c => `<div class="row" data-reveal><span class="a">${c.area}</span><span class="from">${c.from}</span><span class="to">${c.to}</span></div>`).join('')}
+      <div class="row chead" aria-hidden="true"><span></span><span class="from-h">The usual way</span><span class="to-h">With PYXON-Eye</span></div>${D.core.map(c => `<div class="row" data-reveal><span class="a">${c.area}</span><span class="from">${c.from}</span><span class="to">${c.to}</span></div>`).join('')}
     </div>
   </div>
 </section>
@@ -212,6 +222,12 @@ ${interlude('Data never moves. Context does.', 'PYXON-Eye reads your systems in 
         <p class="lead" style="margin-top:22px">Each solution runs on the same engine, governance and connectors, so one skill set serves every department.</p>
       </div>
       ${D.solutions.map(solCard).join('')}
+      ${D.pyxiLaunch ? `<div class="sol-card pyxi-card" role="button" tabindex="0" data-film="pyxi-launch" data-title="Meet PYXI: Small wings. Big possibilities.">
+        ${loopVid('pyxi-launch', 'assets/video/pyxi-launch.webp')}
+        <span class="by">by PYXON-Eye</span>
+        <span class="go on">${ic('play')}</span>
+        <div class="in"><div class="k">Meet PYXI</div><h3>PYXI</h3><p>The falcon inside PYXON-Eye. Just say "Hi, PYXI" and ask anything about your data, in Arabic or English.</p><span class="watch">${ic('play', 'ic')} Watch the launch film</span></div>
+      </div>` : ''}
       <div class="sol-card intro" style="justify-content:center"><h3 class="h2">Your sector is next.</h3><p class="lead" style="margin:18px 0 26px">The same approach generates a tailored solution in weeks, not quarters.</p><a class="btn" href="#solutions">All solutions ${arrow}</a></div>
     </div>
   </div>
@@ -315,6 +331,7 @@ function pyxiSection() {
     </div>
     <div data-reveal>
       <div class="pyxi-stage" id="pyxiStage"><img src="assets/pyxi/pyxi-hero.webp" alt="PYXI, the PYXON falcon"></div>
+      ${D.pyxiLaunch ? `<div class="pyxi-film" role="button" tabindex="0" data-film="pyxi-launch" data-title="Meet PYXI: Small wings. Big possibilities.">${loopVid('pyxi-launch', 'assets/video/pyxi-launch.webp')}<span class="pf-play">${ic('play')}</span><span class="pf-cap"><b>Small wings. Big possibilities.</b><small>The launch film, 1:08</small></span></div>` : ''}
     </div>
   </div>
 </section>`;
@@ -351,7 +368,7 @@ function pagePlatform() {
       <p class="lead" style="margin-top:22px">Sensitive data is masked before any AI model sees it. Deploy on-premises, private cloud, hybrid or air-gapped: nothing leaves, nothing is shared.</p>
       <div class="layer-info" id="layerInfo">${D.layers.map((l, i) => `<button type="button" data-l="${3 - i}"><span class="n">${l.n}</span><b>${l.name}</b><p>${l.text}</p></button>`).join('')}</div>
     </div>
-    <div class="stack-3d" id="stack3d"><div class="rig" id="rig">${D.layers.slice().reverse().map((l, i) => `<div class="slab ${l.n === 'L2' ? 'core' : ''}" data-i="${i}"><span class="tag">${l.n}</span><span class="nm">${l.n === 'L2' ? 'PYXON-CORE' : l.name}</span></div>`).join('')}</div><div class="llm-rail"><span>Any LLM, local or cloud</span></div></div>
+    <div class="stack-3d" id="stack3d"><div class="rig" id="rig">${D.layers.slice().reverse().map((l, i) => `<div class="slab ${l.n === 'L2' ? 'core' : ''}" data-i="${i}"><span class="tag">${l.n}</span><span class="nm">${l.n === 'L2' ? 'PYXON-CORE' : l.name}</span></div>`).join('')}</div><div class="llm-rail"><span>Any AI model, local or cloud</span></div></div>
   </div>
 </section>
 
@@ -361,15 +378,15 @@ function pagePlatform() {
     <div class="flow" id="flow" data-reveal><canvas></canvas>
       <div class="lbl l1"><b>Your systems</b>Read in place</div>
       <div class="lbl l2"><b>PYXON-CORE</b>Context construction</div>
-      <div class="lbl l3"><b>Any LLM</b>A focused slice</div>
+      <div class="lbl l3"><b>Any AI</b>A focused slice</div>
       <div class="meter"><div><strong>0</strong><span class="small">data copied</span></div><div><strong>0</strong><span class="small">data retained</span></div></div>
     </div>
     <div class="grid g3" style="margin-top:40px">${[['Context construction', 'Living contexts built above every source, in place, before any model is called.'], ['Custom embedding and retrieval', 'The PYXON Custom Embedding Model Engine builds a model per data type and source automatically. Fewer tokens, lower cost, less hallucination.'], ['Model routing and governance', 'The right model and size for each task, local or cloud, under your policies and audit trail.']].map(c => `<div class="card" data-reveal><div class="h4" style="margin-top:0">${c[0]}</div><p>${c[1]}</p></div>`).join('')}</div>
-    <div class="compare" style="margin-top:50px">${D.core.map(c => `<div class="row" data-reveal><span class="a">${c.area}</span><span class="from">${c.from}</span><span class="to">${c.to}</span></div>`).join('')}</div>
+    <div class="compare" style="margin-top:50px"><div class="row chead" aria-hidden="true"><span></span><span class="from-h">The usual way</span><span class="to-h">With PYXON-Eye</span></div>${D.core.map(c => `<div class="row" data-reveal><span class="a">${c.area}</span><span class="from">${c.from}</span><span class="to">${c.to}</span></div>`).join('')}</div>
   </div>
 </section>
 
-${interlude('Your data. Your sovereignty. Your intelligence.')}
+${interlude('Your data. Your sovereignty. Your intelligence.', 'Run PYXON-Eye on premises, in a national cloud or air-gapped. Nothing leaves your environment.')}
 <section class="sec linen">
   <div class="wrap">
     <div class="split head"><div>${label('Key features')}<h2 class="h2">Seven capabilities that close the gap.</h2></div><p class="lead" data-reveal>One platform, from data collection to agentic action.</p></div>
@@ -451,7 +468,7 @@ ${s.sectors ? `<section class="sec linen"><div class="wrap"><div class="head">${
 
 ${s.scorecard ? `<section class="sec"><div class="wrap"><div class="split head"><div>${label('What changes')}<h2 class="h2">One number the executive can act on, and six that say where.</h2></div><p class="lead" data-reveal>An illustrative entity scorecard: one alignment index and six aspects, each traced to projects, owners and budget lines.</p></div>${studioMock()}</div></section>` : ''}
 
-${interlude(s.tagline)}
+${interlude(s.tagline, s.card)}
 <section class="sec ${s.scorecard ? 'linen' : ''}"><div class="wrap"><div class="head">${label('How it works')}<h2 class="h2">${s.stepsTitle}</h2></div>
   <div class="steps"><svg class="thread" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 30 C120 0 230 60 350 30 S580 0 700 30 S880 60 1000 30" fill="none" stroke="#144799" stroke-width="2.5" stroke-linecap="round" data-draw/></svg>${s.steps.map((st, i) => `<div class="step" data-reveal><span class="dot">${i + 1}</span><div class="h4">${st[0]}</div><p>${st[1]}</p></div>`).join('')}</div></div></section>
 
@@ -509,9 +526,9 @@ function pageLabs() {
   <div class="grid g2" style="margin-top:30px"><div data-reveal><div class="h4">Measured, not claimed</div><p class="body" style="margin-top:6px">Balsam v2, the Arabic LLM benchmark of the King Salman Global Academy for Arabic Language.</p></div><div data-reveal><div class="h4">Clear about the scope</div><p class="body" style="margin-top:6px">Category wins, not the overall average: built for extraction, transfer and summarisation inside your context.</p></div></div>
   <a class="link" style="margin-top:26px" href="${D.links.balsam}" target="_blank" rel="noopener">Balsam leaderboard, version 2 ${ic('ext', 'ic')}</a>
 </div></section>
-${interlude('Measured, not claimed.')}
+${interlude('Measured, not claimed.', 'Every Labs model is tested on public benchmarks, with the scope of each result stated plainly.')}
 <section class="sec"><div class="wrap"><div class="head">${label('Research output')}<h2 class="h2">Original research, published and in review.</h2></div><div class="papers">${D.papers.map(p => `<div class="paper" data-reveal><span class="st ${p.status === 'Published' ? 'pub' : ''}">${p.status}</span><div><h4>${p.title}</h4><p>${p.note}</p><p class="small">${p.venue}</p></div>${p.key ? `<a class="btn ghost sm" href="${D.links[p.key]}" target="_blank" rel="noopener">Springer ${ic('ext', 'ic')}</a>` : '<span></span>'}</div>`).join('')}</div></div></section>
-<section class="sec linen"><div class="wrap"><div class="head">${label('Downloads')}<h2 class="h2">From the Labs.</h2></div><div class="docs">${D.docs.labs.map(d => docCard(d.file)).join('')}</div></div></section>
+<section class="sec linen"><div class="wrap split" style="align-items:center"><div>${label('Downloads')}<h2 class="h2">From the Labs.</h2><p class="lead" data-reveal style="margin-top:20px">The Labs flyer brings the products, the Balsam results and the research engine together on two pages, ready to share with your team.</p><div class="cta" data-reveal style="margin-top:26px"><a class="btn" href="${docUrl('pyxon-ai-labs-flyer')}" target="_blank" rel="noopener">Download the flyer ${ic('ext', 'ic')}</a><a class="btn ghost" href="${D.links.labs}" target="_blank" rel="noopener">Visit pyxon.ai ${ic('ext', 'ic')}</a></div></div><div class="docs labs-doc">${D.docs.labs.map(d => docCard(d.file)).join('')}</div></div></section>
 ${ctaSec('Put Arabic-first AI to work on your own data.')}`;
 }
 
@@ -549,7 +566,7 @@ function vids() { return D.films.filter(f => !f.needsPyxi || D.pyxiLaunch); }
 function regionsGrid() { return D.regions.map(r => `<div class="region" data-reveal><b>${r.name}</b><span>${r.cities}</span></div>`).join(''); }
 function pageVideos() {
   const groups = ['PYXON and PYXON-Eye', 'Demos', 'Solutions', 'Events and moments', 'Partners'];
-  const lead = D.pyxiLaunch ? filmBlock('', 'pyxi-launch', '', 'Meet PYXI: Small wings. Big possibilities.', 'assets/pyxi/pyxi-fly.webp') : filmBlock('loom', 'loom', '_7J3R_PWp84', 'The Loom: Intelligence Built for Reality');
+  const lead = D.pyxiLaunch ? filmBlock('pyxi-launch', 'pyxi-launch', '', 'Meet PYXI: Small wings. Big possibilities.', 'assets/video/pyxi-launch.webp') : filmBlock('loom', 'loom', '_7J3R_PWp84', 'The Loom: Intelligence Built for Reality');
   const leadId = D.pyxiLaunch ? 'pyxi' : 'brand';
   return `
 <section class="sub-hero" style="min-height:70vh">
@@ -786,7 +803,7 @@ function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { r
 /* ---------- PAGE INIT ---------- */
 function initPage(route) {
   lazyVideos();
-  reveals();
+  reveals(); heroStepNav();
   counters();
   splitHeads();
   drawPaths();
@@ -825,12 +842,18 @@ function lazyVideos() {
   $$('video.lazyv').forEach(v => vio.observe(v));
 }
 
+function heroStepNav() {
+  $$('#heroSteps li').forEach(li => li.addEventListener('click', () => {
+    const h = $('#hero'); if (!h) return; const top = h.getBoundingClientRect().top + scrollY, len = h.offsetHeight - innerHeight;
+    const y = top + len * +li.dataset.go; PYXAPP.lenis ? PYXAPP.lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
+  }));
+}
 function reveals() {
   const els = $$('[data-reveal]');
   if (REDUCE) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
   ScrollTrigger.batch(els, {
-    start: 'top 88%', once: true,
-    onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .08, overwrite: true })
+    start: 'top 102%', once: true,
+    onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06, overwrite: true })
   });
 }
 
@@ -840,8 +863,8 @@ function splitHeads() {
     if (REDUCE) return;
     gsap.set(h, { overflow: 'visible' });
     $$('.word', h).forEach(w => { w.style.overflow = 'hidden'; w.style.verticalAlign = 'top'; w.style.paddingBottom = '.08em'; });
-    gsap.fromTo(inner, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .045, scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
-    gsap.fromTo(h, { fontVariationSettings: '"wdth" 76, "wght" 340' }, { fontVariationSettings: '"wdth" 96, "wght" 620', duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
+    gsap.fromTo(inner, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: h, start: 'top 100%', once: true } });
+    gsap.fromTo(h, { fontVariationSettings: '"wdth" 76, "wght" 340' }, { fontVariationSettings: '"wdth" 96, "wght" 620', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 100%', once: true } });
   });
 }
 
@@ -923,7 +946,7 @@ function initLoom() {
       if (breathe) { if (p > .015 && !breathe.paused()) { breathe.pause(); gsap.to(cv, { scale: 1, xPercent: 0, duration: .8, ease: 'power2.out' }); } else if (p <= .015 && breathe.paused()) breathe.resume(); }
       chaps.forEach(c => {
         const a = +c.dataset.from, b = +c.dataset.to;
-        const fadeIn = .035;
+        const fadeIn = .014;
         let o = 0;
         if (p >= a && p <= b) o = Math.min(1, (p - a) / fadeIn, (b - p) / fadeIn);
         if (c === chaps[0]) o = p <= b ? Math.min(1, (b - p) / fadeIn) : 0;
@@ -933,6 +956,7 @@ function initLoom() {
         c.style.fontVariationSettings = '';
         const h = c.querySelector('.h1,.h-mega'); if (h) h.style.fontVariationSettings = `"wdth" ${76 + o * 18}, "wght" ${360 + o * 270}`;
       });
+      const sl = $$('#heroSteps li'); let cur = 0; sl.forEach((li, i) => { if (p >= [0, .15, .33, .51, .69, .86][i] - .001) cur = i; }); sl.forEach((li, i) => { li.classList.toggle('on', i === cur); li.classList.toggle('done', i < cur); });
       window.dispatchEvent(new CustomEvent('pyx:hero', { detail: { p } }));
     }
   });
@@ -940,16 +964,10 @@ function initLoom() {
 
 /* ---------- GAP corridor ---------- */
 function initGap() {
-  const mobile = matchMedia('(max-width:900px)').matches;
-  if (!window.PYXGap) return;
-  if (mobile) {
-    PYXGap.create($('#gapCv'), { fixed: 0, n: 240, reduce: REDUCE });
-    $$('#gapSec .mscene').forEach(c => PYXGap.create(c, { fixed: +c.dataset.scene, n: 240, reduce: REDUCE }));
-    return;
-  }
-  const items = $$('#gapSec .item'), dots = $$('#gapSec .dots b'), fin = $('#gapSec .final'), num = $('#gapNum'), cap = $('#gapSec .pcap');
-  const scene = PYXGap.create($('#gapCv'), { n: 440, reduce: REDUCE });
-  const cl = v => Math.max(0, Math.min(1, v));
+  if (matchMedia('(max-width:900px)').matches) return;
+  const items = $$('#gapSec .item'), dots = $$('#gapSec .dots b'), fin = $('#gapSec .final');
+  const layers = $$('#gapSec .layer[data-i]'), intro = $('#gapSec .layer.intro img'), finL = $('#gapSec .layer.fin'), glow = $('#gapSec .glow'), num = $('#gapNum'), cap = $('#gapSec .pcap');
+  const cl = v => Math.max(0, Math.min(1, v)), ease = t => 1 - Math.pow(1 - t, 3);
   ScrollTrigger.create({
     trigger: '#gapSec', start: 'top top', end: 'bottom bottom', scrub: true,
     onUpdate: st => {
@@ -961,9 +979,17 @@ function initGap() {
         if (p >= a) cur = i;
         it.style.opacity = o; it.style.transform = `translateY(${(1 - o) * 24}px)`;
         dots[i].style.width = cl((p - a) / seg) * 100 + '%';
+        /* picture: a door-like wipe in from the right, then a slow drift */
+        const L = layers[i], r = ease(cl((p - a - seg * (i ? .04 : .42)) / (seg * .32))), t = cl((p - a) / (seg * 1.25));
+        L.style.clipPath = RTL() ? `inset(0 ${(1 - r) * 100}% 0 0)` : `inset(0 0 0 ${(1 - r) * 100}%)`;
+        L.firstElementChild.style.transform = `scale(${1.16 - t * .1}) translateX(${(RTL() ? -1 : 1) * ((1 - r) * 6 + (t - .5) * -3)}%)`;
       });
+      intro.style.transform = `scale(${1 + cl(p / seg) * .12})`;
       const f = cl((p - .86) / .1); fin.style.opacity = f; fin.style.transform = `translateY(${(1 - f) * 24}px)`;
-      scene.p = p;
+      const fr = ease(cl((p - .85) / .08));
+      finL.style.clipPath = `circle(${fr * 75}% at 50% 70%)`;
+      finL.firstElementChild.style.transform = `scale(${1.32 - fr * .12})`;
+      glow.style.opacity = cl((p - .9) / .08);
       num.textContent = '0' + (cur + 1); cap.style.opacity = p > .86 ? 0 : 1;
     }
   });
@@ -1065,7 +1091,7 @@ function initFlow() {
     // model box
     ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(20,71,153,.32)'; ctx.lineWidth = 1.4; ctx.shadowColor = 'rgba(20,71,153,.14)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
     ctx.beginPath(); ctx.roundRect(llm.x, llm.y, llm.w, llm.h, Math.min(20, llm.h / 2)); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.stroke();
-    ctx.fillStyle = '#144799'; ctx.font = `600 ${vert ? 15 : 16}px "Myriad Variable Concept", Arial, sans-serif`; ctx.fillText('LLM', llm.x + llm.w / 2, llm.y + llm.h / 2 + .5);
+    ctx.fillStyle = '#144799'; ctx.font = `600 ${vert ? 15 : 16}px ${f}`; ctx.fillText(T('AI'), llm.x + llm.w / 2, llm.y + llm.h / 2 + .5);
     tick++;
     if (run) raf = requestAnimationFrame(frame);
   }
@@ -1130,7 +1156,7 @@ function initForm() {
 
 /* ---------- films modal ---------- */
 function bindFilms() {
-  $$('[data-film]').forEach(el => el.addEventListener('click', () => openFilm(el.dataset.film, el.dataset.yt, el.dataset.title)));
+  $$('[data-film]').forEach(el => { el.addEventListener('click', () => openFilm(el.dataset.film, el.dataset.yt, el.dataset.title)); if (el.getAttribute('role') === 'button') el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(el.dataset.film, el.dataset.yt, el.dataset.title); } }); });
 }
 function openFilm(film, yt, title) {
   const m = $('#modal'), media = $('#modalMedia');
@@ -1153,11 +1179,7 @@ function bindMagnets() {
     b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }));
   });
 }
-if (!TOUCH && !REDUCE) {
-  const c = $('#cursor'), span = $('span', c); let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; const t = e.target.closest('[data-cursor]'); c.classList.toggle('big', !!t); span.textContent = t ? t.dataset.cursor : ''; });
-  (function loop() { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
-} else $('#cursor').remove();
+/* the custom cursor was removed at the CEO's request: the system cursor is used everywhere */
 
 /* ---------- header, mega menu, clocks ---------- */
 const hdr = $('#hdr'); let lastY = 0;
