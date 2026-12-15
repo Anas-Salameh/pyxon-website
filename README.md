@@ -37,3 +37,7 @@ Then open http://localhost:8080. Any static host works: GitHub Pages, Azure Stat
 info@pyxon.com · [pyxon.com](https://pyxon.com) · [LinkedIn](https://www.linkedin.com/company/pyxon)
 
 © 2026 PYXON. All rights reserved.
+
+## Publishing an update
+
+After changing a file in `js/` or `css/`, raise the `?v=` number on its link in `index.html` (for example `?v=20261215` to the new date). Visitors' browsers then load the new file instead of an old saved copy.
