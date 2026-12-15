@@ -803,7 +803,7 @@ function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { r
 /* ---------- PAGE INIT ---------- */
 function initPage(route) {
   lazyVideos();
-  reveals(); heroStepNav();
+  reveals(); heroStepNav(); heroBubbleGuard();
   counters();
   splitHeads();
   drawPaths();
@@ -842,6 +842,10 @@ function lazyVideos() {
   $$('video.lazyv').forEach(v => vio.observe(v));
 }
 
+function heroBubbleGuard() {
+  const h = $('#hero'); document.body.classList.remove('in-hero'); if (!h) return;
+  new IntersectionObserver(([en]) => document.body.classList.toggle('in-hero', en.isIntersecting && en.intersectionRect.height > innerHeight * .35), { threshold: [0, .02, .1, .2, .4, .6, .8, 1] }).observe(h);
+}
 function heroStepNav() {
   $$('#heroSteps li').forEach(li => li.addEventListener('click', () => {
     const h = $('#hero'); if (!h) return; const top = h.getBoundingClientRect().top + scrollY, len = h.offsetHeight - innerHeight;

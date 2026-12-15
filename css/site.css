@@ -1037,3 +1037,6 @@ html[dir=rtl] .hero-steps{right:auto;left:clamp(20px,3vw,48px)}
 .interlude .lead{max-width:52ch}
 .docs.labs-doc{grid-template-columns:minmax(0,300px);justify-content:center}
 html[dir=rtl] .gap .pcap{direction:ltr}
+
+/* PYXI's greeting waits until the visitor has scrolled past the home film, so it never covers the film's text */
+body.in-hero .pyxi-hi{opacity:0!important;transform:translateY(10px) scale(.96)!important;pointer-events:none}
