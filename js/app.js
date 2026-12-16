@@ -774,17 +774,18 @@ function go(route) {
   closeMega(); $('#mnav').classList.remove('open'); if (typeof openPyxi === 'function') openPyxi(false);
   if (first || REDUCE) { first = false; render(route); return; }
   busy = true;
-  /* a quiet veil: the page fades to cream, one blue thread is drawn, the new page rises in */
-  const lx = $('#loomx'), rib = $('#loomx .rib'), logo = $('#loomx .lx-logo');
+  /* the same "Weaving context" screen as the first visit, in a quicker form between pages */
+  const lx = $('#loomx'), inner = $('#loomx .in'), xp = $('#xpct'), paths = $$('#loomx .xt');
+  paths.forEach(p => { if (!p.dataset.L) { const L = p.getTotalLength(); p.dataset.L = L; p.style.strokeDasharray = L; } p.style.strokeDashoffset = p.dataset.L; });
+  const st = { v: 0 }, draw = () => { xp.textContent = `Weaving context ${Math.round(st.v * 100)}%`; paths.forEach((p, i) => { p.style.strokeDashoffset = p.dataset.L * (1 - Math.min(1, st.v * (1.4 - i * .15))); }); };
+  draw();
   gsap.timeline({ onComplete: () => { busy = false; gsap.set(lx, { visibility: 'hidden' }); } })
-    .set(lx, { visibility: 'visible', opacity: 0, clipPath: 'none' })
-    .set(rib, { scaleX: 0, transformOrigin: 'center', opacity: 1 }).set(logo, { opacity: 0, y: 6 })
-    .to(lx, { opacity: 1, duration: .38, ease: 'power2.inOut' })
-    .to(rib, { scaleX: 1, duration: .55, ease: 'power3.inOut' }, '<.1')
-    .to(logo, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, '<.15')
+    .set(lx, { visibility: 'visible', opacity: 0, clipPath: 'none' }).set(inner, { opacity: 1, y: 0 })
+    .to(lx, { opacity: 1, duration: .3, ease: 'power2.out' })
+    .to(st, { v: 1, duration: .9, ease: 'power2.inOut', onUpdate: draw }, '<.05')
     .add(() => render(route))
-    .to([logo, rib], { opacity: 0, duration: .25, ease: 'power1.in' }, '+=.08')
-    .to(lx, { opacity: 0, duration: .45, ease: 'power2.inOut' }, '<.1');
+    .to(inner, { opacity: 0, y: -10, duration: .25, ease: 'power1.in' }, '+=.1')
+    .to(lx, { opacity: 0, duration: .4, ease: 'power2.inOut' }, '<.08');
 }
 window.addEventListener('hashchange', () => go(currentRoute()));
 /* a new language: re-render the page so headings, motion and layout direction are rebuilt */

@@ -1040,3 +1040,11 @@ html[dir=rtl] .gap .pcap{direction:ltr}
 
 /* PYXI's greeting waits until the visitor has scrolled past the home film, so it never covers the film's text */
 body.in-hero .pyxi-hi{opacity:0!important;transform:translateY(10px) scale(.96)!important;pointer-events:none}
+
+/* page change: the Weaving context screen, same design as the first load */
+.loomx{display:grid;place-items:center}
+.loomx .in{position:relative;display:grid;justify-items:center;gap:26px;width:min(420px,70vw)}
+.loomx .in img.lg{width:min(260px,52vw)}
+.loomx .threads{width:100%;height:56px}
+.loomx .threads path{fill:none;stroke-linecap:round}
+.loomx .pct{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
