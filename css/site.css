@@ -1061,3 +1061,23 @@ html[dir=rtl] .pyxi-panel .pyxi-x{float:left;margin:-4px 12px 0 -6px}
 .loader .pyxi.on{opacity:1;transform:none}
 html[dir=rtl] .loader .pyxi{right:auto;left:0;transform:scaleX(-1) translateY(30%)}
 html[dir=rtl] .loader .pyxi.on{transform:scaleX(-1)}
+
+/* deployment gap: calmer pictures that melt into the page */
+@media (min-width:901px){
+  .gap .pic{background:var(--paper)}
+  .gap .pic .layer img,.gap .pic .layer.intro img{filter:saturate(.78) contrast(.9) brightness(1.04) sepia(.06)}
+  /* a cream veil: soft at the top and bottom, a long fade into the text side so there is no hard edge */
+  .gap .pic::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(245,241,234,0) 52%,rgba(245,241,234,.55) 80%,var(--paper) 100%),
+      linear-gradient(180deg,rgba(245,241,234,.45) 0%,rgba(245,241,234,0) 18%,rgba(245,241,234,0) 78%,rgba(245,241,234,.55) 100%),
+      radial-gradient(120% 90% at 42% 50%,rgba(245,241,234,0) 55%,rgba(245,241,234,.35) 100%)}
+  html[dir=rtl] .gap .pic::after{background:
+      linear-gradient(270deg,rgba(245,241,234,0) 52%,rgba(245,241,234,.55) 80%,var(--paper) 100%),
+      linear-gradient(180deg,rgba(245,241,234,.45) 0%,rgba(245,241,234,0) 18%,rgba(245,241,234,0) 78%,rgba(245,241,234,.55) 100%),
+      radial-gradient(120% 90% at 58% 50%,rgba(245,241,234,0) 55%,rgba(245,241,234,.35) 100%)}
+  .gap .pic::before{display:none}
+  .gap .pcap{z-index:4}
+  .gap .pic .glow{z-index:3}
+}
+@media (max-width:900px){.gap .item .mimg{filter:saturate(.82) contrast(.93) brightness(1.03)}}

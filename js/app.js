@@ -988,6 +988,8 @@ function initGap() {
         const L = layers[i], r = ease(cl((p - a - seg * (i ? .04 : .42)) / (seg * .32))), t = cl((p - a) / (seg * 1.25));
         L.style.clipPath = RTL() ? `inset(0 ${(1 - r) * 100}% 0 0)` : `inset(0 0 0 ${(1 - r) * 100}%)`;
         L.firstElementChild.style.transform = `scale(${1.16 - t * .1}) translateX(${(RTL() ? -1 : 1) * ((1 - r) * 6 + (t - .5) * -3)}%)`;
+        /* focus pull: each picture arrives softly blurred and settles into focus while the text is read */
+        L.firstElementChild.style.filter = `saturate(.78) contrast(.9) brightness(1.04) sepia(.06) blur(${((1 - ease(cl((p - a) / (seg * .55)))) * 7).toFixed(2)}px)`;
       });
       intro.style.transform = `scale(${1 + cl(p / seg) * .12})`;
       const f = cl((p - .86) / .1); fin.style.opacity = f; fin.style.transform = `translateY(${(1 - f) * 24}px)`;
