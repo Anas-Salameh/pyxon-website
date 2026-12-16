@@ -1252,7 +1252,7 @@ const finder = [
   ['I run a government entity', 'gov-insight'], ['I lead a university', 'edu-bridge'], ['I run a hospital', 'nabd'], ['I lead procurement', 'procure-insight'],
   ['I manage sites, fleets or a city', 'iot-insight'], ['I own security and compliance', 'pyxon-shield'], ['I lead a large enterprise', 'enterprise-insight'], ['I build, make or ship things', 'industry']
 ];
-panel.innerHTML = `<h4>Hi, I'm PYXI.</h4><p class="small">Tell me what you do, and I'll take you to the right place.</p><div class="opts">${finder.map(f => `<button type="button" data-s="${f[1]}">${f[0]} ${arrow}</button>`).join('')}</div><div class="ans" id="pyxiAns"></div><div class="opts" style="margin-top:10px;grid-template-columns:1fr 1fr"><a href="#videos">Watch the videos</a><a href="#contact">Book a walkthrough</a></div>`;
+panel.innerHTML = `<button type="button" class="pyxi-x" id="pyxiClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h4>Hi, I'm PYXI.</h4><p class="small">Tell me what you do, and I'll take you to the right place.</p><div class="opts">${finder.map(f => `<button type="button" data-s="${f[1]}">${f[0]} ${arrow}</button>`).join('')}</div><div class="ans" id="pyxiAns"></div><div class="opts" style="margin-top:10px;grid-template-columns:1fr 1fr"><a href="#videos">Watch the videos</a><a href="#contact">Book a walkthrough</a></div>`;
 $$('button[data-s]', panel).forEach(b => b.addEventListener('click', () => {
   const s = solById(b.dataset.s); const ans = $('#pyxiAns');
   ans.innerHTML = `<b class="h4" style="display:block">${s.name}</b><p class="small" style="margin:6px 0 12px">${s.tagline} ${s.card}</p><a class="btn sm" href="#${s.id}">Take me there ${arrow}</a>`;
@@ -1269,6 +1269,9 @@ $$('button[data-s]', panel).forEach(b => b.addEventListener('click', () => {
 function openPyxi(on) { panel.classList.toggle('on', on); hi.classList.remove('on'); }
 $('#pyxiBtn').addEventListener('click', () => openPyxi(!panel.classList.contains('on')));
 panel.addEventListener('click', e => { if (e.target.closest('a')) openPyxi(false); });
+$('#pyxiClose').addEventListener('click', e => { e.stopPropagation(); openPyxi(false); $('#pyxiBtn').focus({ preventScroll: true }); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on')) openPyxi(false); });
+document.addEventListener('pointerdown', e => { if (panel.classList.contains('on') && !e.target.closest('#pyxiPanel, #pyxiBtn, .pyxi-dock')) openPyxi(false); });
 const hiLines = { home: 'Hi! Not sure where to start? <b>Ask me.</b>', platform: 'This is the engine behind everything. <b>Want the 2-minute video?</b>', solutions: 'Tell me your sector and <b>I will pick for you.</b>', labs: '1.5B parameters, ahead of giants. <b>Proud of this one.</b>', contact: 'I will make sure <b>the right team</b> replies.' };
 window.addEventListener('pyx:page', e => {
   const t = hiLines[e.detail.route]; if (!t) { hi.classList.remove('on'); return; }

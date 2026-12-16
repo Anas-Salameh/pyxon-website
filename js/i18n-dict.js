@@ -1279,7 +1279,8 @@ window.PYX_DICT={
   "Watch PYXI's first story": "شاهدوا القصة الأولى لبيكسي",
   "Watch the launch film": "شاهدوا فيلم الإطلاق",
   "A late night, a pile of reports and an answer that arrives with the sunrise. The launch film of PYXI, the falcon inside PYXON-Eye.": "ليلة متأخرة، وكومة من التقارير، وإجابة تصل مع شروق الشمس. فيلم إطلاق بيكسي، الصقر داخل PYXON-Eye.",
-  "The launch film, 1:08": "فيلم الإطلاق، 1:08"
+  "The launch film, 1:08": "فيلم الإطلاق، 1:08",
+  "Close": "إغلاق"
  },
  "de": {
   "1.5B parameters, ahead of giants. <0>Proud of this one.</0>": "1,5 Mrd. Parameter, vor den Giganten. <0>Darauf bin ich stolz.</0>",
@@ -2559,7 +2560,8 @@ window.PYX_DICT={
   "Watch PYXI's first story": "PYXIs erste Geschichte ansehen",
   "Watch the launch film": "Launch-Film ansehen",
   "A late night, a pile of reports and an answer that arrives with the sunrise. The launch film of PYXI, the falcon inside PYXON-Eye.": "Eine späte Nacht, ein Stapel Berichte und eine Antwort, die mit dem Sonnenaufgang kommt. Der Launch-Film von PYXI, dem Falken in PYXON-Eye.",
-  "The launch film, 1:08": "Der Launch-Film, 1:08"
+  "The launch film, 1:08": "Der Launch-Film, 1:08",
+  "Close": "Schließen"
  },
  "fr": {
   "1.5B parameters, ahead of giants. <0>Proud of this one.</0>": "1,5 milliard de paramètres, devant les géants. <0>J’en suis fier.</0>",
@@ -3839,7 +3841,8 @@ window.PYX_DICT={
   "Watch PYXI's first story": "Voir la première histoire de PYXI",
   "Watch the launch film": "Voir le film de lancement",
   "A late night, a pile of reports and an answer that arrives with the sunrise. The launch film of PYXI, the falcon inside PYXON-Eye.": "Une nuit tardive, une pile de rapports et une réponse qui arrive avec le lever du soleil. Le film de lancement de PYXI, le faucon au cœur de PYXON-Eye.",
-  "The launch film, 1:08": "Le film de lancement, 1:08"
+  "The launch film, 1:08": "Le film de lancement, 1:08",
+  "Close": "Fermer"
  },
  "es": {
   "1.5B parameters, ahead of giants. <0>Proud of this one.</0>": "1,5B parámetros, por delante de los gigantes. <0>Estoy orgulloso de este.</0>",
@@ -5119,7 +5122,8 @@ window.PYX_DICT={
   "Watch PYXI's first story": "Ver la primera historia de PYXI",
   "Watch the launch film": "Ver la película de lanzamiento",
   "A late night, a pile of reports and an answer that arrives with the sunrise. The launch film of PYXI, the falcon inside PYXON-Eye.": "Una noche larga, una pila de informes y una respuesta que llega con el amanecer. La película de lanzamiento de PYXI, el halcón dentro de PYXON-Eye.",
-  "The launch film, 1:08": "La película de lanzamiento, 1:08"
+  "The launch film, 1:08": "La película de lanzamiento, 1:08",
+  "Close": "Cerrar"
  },
  "zh": {
   "1.5B parameters, ahead of giants. <0>Proud of this one.</0>": "15亿​参数，领先​于​巨头。<0>我​为此​感到​自豪。</0>",
@@ -6399,6 +6403,7 @@ window.PYX_DICT={
   "Watch PYXI's first story": "观看​PYXI​的​第一个​故事",
   "Watch the launch film": "观看​发布​影片",
   "A late night, a pile of reports and an answer that arrives with the sunrise. The launch film of PYXI, the falcon inside PYXON-Eye.": "一个​深夜、一堆​报告，以及​随​日出​而来​的​答案。PYXON-Eye​里​的​小​猎隼​PYXI​的​发布​影片。",
-  "The launch film, 1:08": "发布​影片，1:08"
+  "The launch film, 1:08": "发布​影片，1:08",
+  "Close": "关闭"
  }
 };
