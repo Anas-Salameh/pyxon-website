@@ -189,7 +189,7 @@ ${interlude('Data never moves. Context does.', 'PYXON-Eye reads your systems in 
       <div class="rig" id="rig">
         ${D.layers.slice().reverse().map((l, i) => `<div class="slab ${l.n === 'L2' ? 'core' : ''}" data-i="${i}"><span class="tag">${l.n}</span><span class="nm">${l.n === 'L2' ? 'PYXON-CORE' : l.name}</span></div>`).join('')}
       </div>
-      <div class="llm-rail"><span>Any AI model, local or cloud</span></div>
+      <div class="llm-rail"><span>Any LLM, local or cloud</span></div>
     </div>
   </div>
 </section>
@@ -368,7 +368,7 @@ function pagePlatform() {
       <p class="lead" style="margin-top:22px">Sensitive data is masked before any AI model sees it. Deploy on-premises, private cloud, hybrid or air-gapped: nothing leaves, nothing is shared.</p>
       <div class="layer-info" id="layerInfo">${D.layers.map((l, i) => `<button type="button" data-l="${3 - i}"><span class="n">${l.n}</span><b>${l.name}</b><p>${l.text}</p></button>`).join('')}</div>
     </div>
-    <div class="stack-3d" id="stack3d"><div class="rig" id="rig">${D.layers.slice().reverse().map((l, i) => `<div class="slab ${l.n === 'L2' ? 'core' : ''}" data-i="${i}"><span class="tag">${l.n}</span><span class="nm">${l.n === 'L2' ? 'PYXON-CORE' : l.name}</span></div>`).join('')}</div><div class="llm-rail"><span>Any AI model, local or cloud</span></div></div>
+    <div class="stack-3d" id="stack3d"><div class="rig" id="rig">${D.layers.slice().reverse().map((l, i) => `<div class="slab ${l.n === 'L2' ? 'core' : ''}" data-i="${i}"><span class="tag">${l.n}</span><span class="nm">${l.n === 'L2' ? 'PYXON-CORE' : l.name}</span></div>`).join('')}</div><div class="llm-rail"><span>Any LLM, local or cloud</span></div></div>
   </div>
 </section>
 
